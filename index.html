@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Room of Random Wonders</title>
+    <style>
+        :root {
+            --bg1: #0f172a;
+            --bg2: #1d3557;
+            --accent: #f97316;
+            --accent-soft: #fbbf24;
+            --card-bg: rgba(15, 23, 42, 0.9);
+            --text-main: #e5e7eb;
+            --text-soft: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+            color: var(--text-main);
+            background: radial-gradient(circle at top, var(--bg2), var(--bg1) 55%, #020617 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 999px;
+            filter: blur(45px);
+            opacity: 0.35;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            z-index: -1;
+        }
+
+        .orb.orb-1 {
+            width: 260px;
+            height: 260px;
+            background: #f97316;
+            top: -60px;
+            right: -40px;
+        }
+
+        .orb.orb-2 {
+            width: 220px;
+            height: 220px;
+            background: #22d3ee;
+            bottom: -40px;
+            left: -40px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            padding: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            box-shadow:
+                0 20px 50px rgba(15, 23, 42, 0.8),
+                0 0 0 1px rgba(15, 23, 42, 0.9);
+            padding: 28px 24px 22px;
+            backdrop-filter: blur(16px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-soft);
+            margin-bottom: 14px;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--accent);
+            box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.5);
+            animation: pulse 1.6s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.6);
+            }
+            70% {
+                transform: scale(1.25);
+                box-shadow: 0 0 0 12px rgba(249, 115, 22, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(249, 115, 22, 0);
+            }
+        }
+
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin: 0 0 10px;
+            letter-spacing: 0.04em;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-soft);
+        }
+
+        .counter {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: rgba(209, 213, 219, 0.9);
+            opacity: 0.9;
+            white-space: nowrap;
+        }
+
+        .content {
+            margin-top: 18px;
+        }
+
+        .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--accent-soft);
+            margin-bottom: 10px;
+        }
+
+        .wonder {
+            font-size: 18px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .note {
+            font-size: 13px;
+            color: var(--text-soft);
+        }
+
+        .footer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 22px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(120deg, var(--accent), var(--accent-soft));
+            color: #111827;
+            box-shadow: 0 12px 25px rgba(15, 23, 42, 0.8);
+            transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, filter 0.12s ease-out;
+        }
+
+        button span.icon {
+            font-size: 15px;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.03);
+            box-shadow: 0 16px 35px rgba(15, 23, 42, 0.95);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.9);
+        }
+
+        .hint {
+            font-size: 11px;
+            color: rgba(148, 163, 184, 0.9);
+        }
+
+        .hint span {
+            color: var(--accent-soft);
+        }
+
+        .corner-orbit {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 999px;
+            border: 1px dashed rgba(148, 163, 184, 0.25);
+            right: -90px;
+            top: -90px;
+            pointer-events: none;
+        }
+
+        .corner-orbit::after {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.9);
+        }
+
+        @media (max-width: 640px) {
+            .card {
+                padding: 22px 18px 18px;
+            }
+            h1 {
+                font-size: 22px;
+            }
+            .wonder {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="container">
+        <div class="card">
+            <div class="corner-orbit"></div>
+
+            <div class="badge">
+                <div class="pulse-dot"></div>
+                ROOM OF RANDOM WONDERS
+            </div>
+
+            <div class="title-row">
+                <div>
+                    <h1>Something gentle is waiting here.</h1>
+                    <div class="subtitle">
+                        Each tap reveals one small thing to notice, imagine, or quietly enjoy.
+                    </div>
+                </div>
+                <div class="counter" id="counterText">
+                    WONDER #01 · FIRST LOOK
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="label">TODAY'S WONDER</div>
+                <div class="wonder" id="wonderText">
+                    Take a slow breath and imagine a place you have never seen,
+                    but somehow already miss a little.
+                </div>
+                <div class="note" id="wonderNote">
+                    There is nothing to solve here. Just a tiny moment that belongs only to you.
+                </div>
+            </div>
+
+            <div class="footer-row">
+                <button id="nextButton">
+                    <span class="icon">✶</span>
+                    <span>Reveal another wonder</span>
+                </button>
+                <div class="hint">
+                    No login, no tracking, no goal.<br>
+                    Just <span>one more small thing</span> whenever you feel like it.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const wonders = [
+            {
+                text: "Look around and find one object that would look completely different on the Moon.",
+                note: "Imagine how light, shadow and silence would change it."
+            },
+            {
+                text: "Think of a sound you loved as a child. Try to remember it as clearly as you can.",
+                note: "Memories are tiny time machines that only you can drive."
+            },
+            {
+                text: "If your day had a secret color right now, what would it be?",
+                note: "You don’t need a reason. First color that appears in your mind is perfect."
+            },
+            {
+                text: "For three breaths, pretend you are a visitor from another planet, seeing this room for the first time.",
+                note: "What would surprise you? What would confuse you? What would make you smile?"
+            },
+            {
+                text: "Pick one small thing you usually ignore and give it five seconds of quiet attention.",
+                note: "The world changes a little when you decide to actually see it."
+            },
+            {
+                text: "Imagine a version of you who is having a very good day. What is the smallest difference?",
+                note: "Sometimes it’s just one tiny choice, feeling or sentence."
+            },
+            {
+                text: "Think of someone you like and invent a completely fictional fun fact about them.",
+                note: "It never has to be true to be kind in your mind."
+            },
+            {
+                text: "Notice one thing that proves the world is more interesting than you remembered this morning.",
+                note: "It can be absurdly small. That still counts."
+            },
+            {
+                text: "If today had a secret achievement title, what would it be?",
+                note: "‘Unreasonably persistent’ is already an S‑tier unlock, by the way."
+            },
+            {
+                text: "Imagine a future version of you sending a quiet ‘thank you’ back to this moment.",
+                note: "You don’t need to know why. Just accept the message."
+            }
+        ];
+
+        const wonderTextEl = document.getElementById("wonderText");
+        const wonderNoteEl = document.getElementById("wonderNote");
+        const counterTextEl = document.getElementById("counterText");
+        const nextButton = document.getElementById("nextButton");
+
+        let count = 1;
+        let lastIndex = -1;
+
+        function pickNewWonder() {
+            let index;
+            do {
+                index = Math.floor(Math.random() * wonders.length);
+            } while (index === lastIndex && wonders.length > 1);
+
+            lastIndex = index;
+            const wonder = wonders[index];
+            count++;
+
+            wonderTextEl.textContent = wonder.text;
+            wonderNoteEl.textContent = wonder.note;
+
+            const countStr = String(count).padStart(2, "0");
+            counterTextEl.textContent = `WONDER #${countStr} · STILL EXPLORING`;
+        }
+
+        nextButton.addEventListener("click", pickNewWonder);
+    </script>
+</body>
+</html>
